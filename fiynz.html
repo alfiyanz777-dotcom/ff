@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>FIYNZ APK - Login PIN</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b1a2e 0%, #0a0f1c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 400px;
+            width: 100%;
+            background: rgba(18, 25, 45, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 32px 24px 40px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-area {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD966, #FFA41F);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .logo span {
+            font-size: 24px;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #FFB347;
+        }
+
+        .sub {
+            font-size: 13px;
+            color: #9aa9c1;
+            text-align: center;
+            margin-top: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .pin-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 600;
+            margin: 20px 0 10px;
+            color: #f0f3fa;
+        }
+
+        .pin-display {
+            background: #0f1422;
+            border-radius: 60px;
+            padding: 12px 20px;
+            text-align: center;
+            margin: 15px 0 10px;
+            border: 1px solid #2a3450;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .pin-digits {
+            font-size: 36px;
+            letter-spacing: 12px;
+            font-weight: 600;
+            color: #FFD966;
+            background: #05080f;
+            padding: 8px 12px;
+            border-radius: 40px;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            font-family: monospace;
+        }
+
+        .message {
+            background: #1e2a3e;
+            margin: 15px 0;
+            padding: 12px;
+            border-radius: 40px;
+            text-align: center;
+            color: #bdd4ff;
+            font-size: 14px;
+            font-weight: 500;
+            border-left: 4px solid #FFB347;
+        }
+
+        .success {
+            background: rgba(46, 125, 50, 0.2);
+            color: #c8e6b5;
+            border-left-color: #4caf50;
+        }
+
+        .error {
+            background: rgba(198, 40, 40, 0.2);
+            color: #ffcdb2;
+            border-left-color: #f44336;
+        }
+
+        .numpad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 25px 0 20px;
+        }
+
+        .num-btn {
+            background: #1e2a3e;
+            border: none;
+            padding: 18px 0;
+            font-size: 28px;
+            font-weight: 700;
+            color: #FFD966;
+            border-radius: 60px;
+            transition: 0.1s linear;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #0a0f18;
+            font-family: monospace;
+        }
+
+        .num-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #0a0f18;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            background: #2a3b55;
+            border: none;
+            padding: 14px 0;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            transition: 0.15s;
+            font-weight: 600;
+        }
+
+        .btn-login {
+            background: #FFA41F;
+            color: #0b1a2e;
+            box-shadow: 0 4px 0 #b45f06;
+        }
+
+        .btn-login:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #b45f06;
+        }
+
+        .btn-clear {
+            background: #2f3b54;
+        }
+
+        .register-note {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 24px;
+            color: #7e8aa8;
+        }
+
+        .register-note a {
+            color: #FFD966;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            font-size: 10px;
+            text-align: center;
+            margin-top: 20px;
+            color: #3a4768;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="logo-area">
+        <div class="logo">FIYNZ <span>APK</span></div>
+        <div class="sub">• aman & terpercaya •</div>
+    </div>
+
+    <div class="pin-title">MASUKKAN PIN 6 DIGIT</div>
+    <div class="pin-display">
+        <div class="pin-digits" id="pinDisplay">••••••</div>
+    </div>
+
+    <!-- Tempat pesan (sukses/error) -->
+    <div id="messageBox" class="message">
+        🔐 Gunakan PIN 6 digit Anda
+    </div>
+
+    <!-- Numpad -->
+    <div class="numpad" id="numpad">
+        <!-- 1-9, 0, del -->
+    </div>
+
+    <div class="action-buttons">
+        <button class="btn btn-clear" id="clearBtn">Hapus</button>
+        <button class="btn btn-login" id="loginBtn">Login</button>
+    </div>
+
+    <div class="register-note">
+        Belum punya akun? <a href="#" id="daftarSimulasi">Daftar Akun →</a>
+    </div>
+    <footer>FIYNZ SECURE PIN • v2.0</footer>
+</div>
+
+<script>
+    // --- DATA SIMULASI ---
+    // PIN yang benar untuk login (bisa diubah sesuai keperluan)
+    const CORRECT_PIN = "121212";
+    
+    // State PIN saat ini (maks 6 digit)
+    let currentPin = "";
+
+    // Elemen
+    const pinDisplaySpan = document.getElementById("pinDisplay");
+    const messageBox = document.getElementById("messageBox");
+    const numpadDiv = document.getElementById("numpad");
+    const clearBtn = document.getElementById("clearBtn");
+    const loginBtn = document.getElementById("loginBtn");
+    const daftarLink = document.getElementById("daftarSimulasi");
+
+    // Fungsi update tampilan bintang/pin (•••••• atau angka jika mau ditampilkan, tapi kita tampilkan bintang)
+    function updatePinDisplay() {
+        let masked = "";
+        for (let i = 0; i < currentPin.length; i++) {
+            masked += "•";
+        }
+        let remaining = 6 - currentPin.length;
+        for (let i = 0; i < remaining; i++) {
+            masked += "•";
+        }
+        pinDisplaySpan.innerText = masked;
+    }
+
+    // notifikasi sementara
+    function showMessage(text, isError = false, isSuccess = false) {
+        messageBox.innerText = text;
+        messageBox.classList.remove("success", "error");
+        if (isSuccess) messageBox.classList.add("success");
+        else if (isError) messageBox.classList.add("error");
+        else messageBox.classList.remove("success", "error");
+        
+        // jika success, setelah 3 detik kembali ke default (kecuali akan direset)
+        if (isSuccess) {
+            setTimeout(() => {
+                if (messageBox.innerText === text) {
+                    messageBox.innerText = "🔐 Gunakan PIN 6 digit Anda";
+                    messageBox.classList.remove("success", "error");
+                }
+            }, 2500);
+        }
+    }
+
+    // proses login
+    function attemptLogin() {
+        if (currentPin.length !== 6) {
+            showMessage(`❌ PIN harus 6 digit! (Sekarang: ${currentPin.length} digit)`, true);
+            return;
+        }
+        
+        if (currentPin === CORRECT_PIN) {
+            // Login sukses
+            showMessage(`✅ Login Berhasil! Selamat datang kembali.`, false, true);
+            // Opsional reset PIN untuk keamanan demo
+            setTimeout(() => {
+                alert("✨ Login sukses! (Simulasi)\nAnda masuk ke dashboard FIYNZ.");
+                // Reset PIN setelah login sukses (optional)
+                currentPin = "";
+                updatePinDisplay();
+                showMessage("🔐 Silakan masukkan PIN lagi untuk demo", false);
+            }, 800);
+        } else {
+            showMessage(`❌ PIN salah! Coba lagi. (${currentPin})`, true);
+            // Jangan hapus PIN otomatis, biarkan user hapus manual
+        }
+    }
+
+    // tambah digit ke PIN (max 6)
+    function addDigit(digit) {
+        if (currentPin.length < 6) {
+            currentPin += digit;
+            updatePinDisplay();
+            // hilangkan pesan error jika sedang error
+            if (messageBox.innerText.includes("PIN salah") || messageBox.innerText.includes("harus 6 digit")) {
+                if (currentPin.length === 6) {
+                    showMessage("🔐 PIN 6 digit siap, tekan Login", false);
+                } else {
+                    showMessage("🔐 Masukkan PIN 6 digit", false);
+                }
+            } else if (currentPin.length === 6) {
+                showMessage("✅ PIN lengkap, tekan Login", false, false);
+            }
+        } else {
+            showMessage("⚠️ Maksimal 6 digit. Hapus dulu atau tekan Login", true);
+        }
+    }
+
+    // hapus digit terakhir
+    function clearLastDigit() {
+        currentPin = currentPin.slice(0, -1);
+        updatePinDisplay();
+        if (messageBox.innerText.includes("PIN salah") || messageBox.innerText.includes("harus 6 digit")) {
+            showMessage("🔐 Masukkan ulang PIN", false);
+        } else if (currentPin.length === 0) {
+            showMessage("🔐 Gunakan PIN 6 digit Anda", false);
+        }
+    }
+
+    // reset penuh
+    function resetPin() {
+        currentPin = "";
+        updatePinDisplay();
+        showMessage("🔐 PIN dihapus. Masukkan 6 digit.", false);
+    }
+
+    // Buat Numpad UI
+    function buildNumpad() {
+        const buttons = [
+            "1", "2", "3",
+            "4", "5", "6",
+            "7", "8", "9",
+            "del", "0", "C"
+        ];
+        numpadDiv.innerHTML = "";
+        buttons.forEach(btn => {
+            const buttonEl = document.createElement("button");
+            buttonEl.classList.add("num-btn");
+            if (btn === "del") {
+                buttonEl.innerHTML = "⌫";
+                buttonEl.addEventListener("click", clearLastDigit);
+            } 
+            else if (btn === "C") {
+                buttonEl.innerHTML = "C";
+                buttonEl.addEventListener("click", resetPin);
+            }
+            else {
+                buttonEl.innerHTML = btn;
+                buttonEl.addEventListener("click", () => addDigit(btn));
+            }
+            numpadDiv.appendChild(buttonEl);
+        });
+    }
+
+    // simulasi daftar akun (seperti notifikasi dari gambar "Akun berhasil didaftarkan!")
+    function simulateRegister() {
+        // Tampilkan notifikasi hijau sesuai style "Akun berhasil didaftarkan!"
+        showMessage("✅ Akun berhasil didaftarkan! Silakan login dengan PIN.", false, true);
+        // Secara opsional bisa set PIN default setelah daftar (misal 121212 atau random)
+        // Tapi kita biarkan PIN tetap 121212 sesuai contoh. 
+        // Bisa juga reset currentPin
+        currentPin = "";
+        updatePinDisplay();
+        // Bonus: setelah daftar, kita beri petunjuk PIN default
+        setTimeout(() => {
+            showMessage("🎉 PIN default: 121212. Gunakan untuk login.", false);
+        }, 1800);
+    }
+
+    // Event listeners
+    loginBtn.addEventListener("click", attemptLogin);
+    clearBtn.addEventListener("click", resetPin);
+    daftarLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        simulateRegister();
+    });
+
+    // inisiasi
+    buildNumpad();
+    updatePinDisplay();
+    showMessage("🔐 Masukkan PIN 6 digit (demo PIN: 121212)");
+</script>
+</body>
+</html>
